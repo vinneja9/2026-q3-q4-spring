@@ -1,14 +1,17 @@
 package simple.simpleboard.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import simple.simpleboard.domain.Writing;
 import simple.simpleboard.service.WritingService;
 import org.springframework.web.bind.annotation.PostMapping;
+
 
 
 
@@ -21,7 +24,7 @@ public class WritingController {
     }
 
     @GetMapping("/writing/allwriting")
-    public String makeList(Model model){
+    public String createList(Model model){
         List<Writing> writing = writingService.showAllWriting();
         model.addAttribute("writing",writing);
         return "writing/allwriting";
@@ -41,6 +44,13 @@ public class WritingController {
         
         writingService.makeWriting(writing);
         return "redirect:/";
+    }
+    
+    @GetMapping("/writing/{id}")
+    public String createTextpage(@PathVariable("id") Long id, Model model) {
+        Writing writing = writingService.showWritingById(id).get();
+        model.addAttribute("writing", writing);
+        return "writing/text";
     }
     
     

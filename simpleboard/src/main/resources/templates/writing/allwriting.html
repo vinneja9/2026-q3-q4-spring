@@ -13,7 +13,11 @@
             </thead>
             <tbody>
                 <tr th:each="writing : ${writing}">
-                    <td th:text="${writing.id}"></td>
+                    <td>
+                        <a th:href="@{/writing/{id}(id=${writing.id})}" 
+                            th:text="${writing.id}">
+                        </a>
+                    </td>
                     <td th:text="${writing.title}"></td>
                     <td th:text="${writing.name}"></td>
                 </tr>

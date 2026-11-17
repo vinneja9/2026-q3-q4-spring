@@ -1,0 +1,24 @@
+<!DOCTYPE html> 
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div class="container">
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>제목:</th>
+                    <th th:text="${writing.title}"></th>
+                    <th>작성자:</th>
+                    <th th:text="${writing.name}"></th>
+                </tr>
+            </thead>
+            <tbody>
+                    <td th:text="${writing.text}"></td>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
