@@ -19,8 +19,17 @@ public class JpaWritingRepository implements WritingRepository{
 
     @Override
     public Writing save(Writing writing) {
-        em.persist(writing);
+        
+        Long start = System.currentTimeMillis();
+        try{
+            em.persist(writing);
+        
+        }finally{
+            Long end = System.currentTimeMillis();
+            System.out.println(start-end);
+        }
         return writing;
+        
     }
 
     @Override
