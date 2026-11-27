@@ -40,7 +40,7 @@ public class WritingController {
         writing.setName(Form.getName());
         writing.setText(Form.getText());
         writing.setTitle(Form.getTitle());
-        
+        writing.setCode(Form.getCode());
         writingService.makeWriting(writing);
         return "redirect:/";
     }
@@ -51,6 +51,16 @@ public class WritingController {
         model.addAttribute("writing", writing);
         return "writing/text";
     }
+
+    @PostMapping("/writing/{id}")
+    public String removeWriting(@PathVariable("id") Long id, Model model, WritingForm Form) {
+        Writing writing = writingService.showWritingById(id).get();
+        if (Form.getCode().equals(writing.getCode())){}
+        
+        writingService.makeWriting(writing);
+        return "writing/allwriting";
+    }
+
     
     
 }

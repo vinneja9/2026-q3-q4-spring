@@ -40,6 +40,9 @@ public class WritingService {
         return writingRepository.findByName(name);
     }
 
-
+    //글 지우기
+    public void removeWriting(Writing writing){
+        writingRepository.removeWriting(writing);
+    }
 
 }

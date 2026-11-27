@@ -13,7 +13,10 @@ public class Writing {
     private String name; //작성 계시자 이름
     private String text; // 계시물 본문
     private String title; // 계시물 타이틀
-    
+    private Long code;
+
+
+
     public Long getId() {
         return id;
     }
@@ -44,5 +47,13 @@ public class Writing {
     public String setTitle(String title) {
         this.title = title;
         return title;
+    }
+
+    public Long getCode() {
+        return code;
+    }
+    public Long setCode(long code) {
+        this.code = code;
+        return code;
     }
 }

@@ -54,4 +54,9 @@ public class JpaWritingRepository implements WritingRepository{
         return em.createQuery("SELECT w FROM Writing w where w.title = :title", Writing.class).setParameter("title", title).getResultList();
     }
 
+    @Override   
+    public void removeWriting(Writing writing){
+       em.createQuery("DELETE FROM Writing w where w.id = :id").setParameter("id", writing.getId()).executeUpdate();
+    }
+
 }

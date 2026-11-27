@@ -12,5 +12,6 @@ public interface WritingRepository {
     Optional<Writing> findById(Long id); // 글의 id로 찾기
     List<Writing> findByName(String name); // 작성자 이름 검색
     List<Writing> findByTitle(String title); // 작성자 이름 검색
+    void  removeWriting(Writing writing); // 글 지우기
 
 }

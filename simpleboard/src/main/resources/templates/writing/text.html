@@ -12,6 +12,13 @@
                     <th>작성자:</th>
                     <th th:text="${writing.name}"></th>
                 </tr>
+                <form th:action="@{/writing/{id}(id=${writing.id})}" method="post">
+                    <div class="form-group">
+                        <label for="code">비밀번호</label>
+                        <input type="text" id="code" name="code" />
+                    </div>
+                    <button type="submit">삭제</button>
+                </form>  
             </thead>
             <tbody>
                     <td th:text="${writing.text}"></td>
