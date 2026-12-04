@@ -1,0 +1,11 @@
+spring.application.name=simpleboard
+
+# Local development only. H2 stores the database in ./data/simpleboard.
+spring.datasource.url=jdbc:h2:file:./data/simpleboard
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+spring.jpa.show-sql=false
+# Automatically creates/updates the local study schema; do not use this setting in production.
+spring.jpa.hibernate.ddl-auto=update
